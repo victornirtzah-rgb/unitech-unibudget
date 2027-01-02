@@ -8,15 +8,15 @@ function getTransactions() {
 
 // Ajouter une transaction
 function addTransaction(transaction) {
-    const { type, category, amount, date } = transaction;
+    const { type, title, category, amount, date } = transaction;
 
-    // Vérification des champs
-    if (!type || !category || !amount || !date) {
+    // Vérifier les champs
+    if (!type || !title.trim() || !category.trim() || amount === "" || !date) {
         alert("Veuillez remplir tous les champs.");
         return false;
     }
 
-    // Vérification du montant
+    // Vérifier le montant
     const numericAmount = Number(amount);
 
     if (!Number.isFinite(numericAmount) || numericAmount <= 0) {
@@ -24,17 +24,20 @@ function addTransaction(transaction) {
         return false;
     }
 
+    // Vérifier le type
     if (!["income", "expense"].includes(type)) {
         alert("Type de transaction invalide.");
         return false;
     }
 
+    // Créer la transaction
     const newTransaction = {
         id: Date.now(),
-        type,
+        type: type,
+        title: title.trim(),
         category: category.trim(),
         amount: numericAmount,
-        date
+        date: date
     };
 
     transactions.push(newTransaction);
@@ -75,10 +78,10 @@ function updateDashboard() {
         balance.toFixed(2).replace(".", ",");
 }
 
-// Exporter les fonctions pour les autres modules
+// Exporter les fonctions
 window.transactionManager = {
-    getTransactions,
-    addTransaction,
-    deleteTransaction,
-    updateDashboard
+    getTransactions: getTransactions,
+    addTransaction: addTransaction,
+    deleteTransaction: deleteTransaction,
+    updateDashboard: updateDashboard
 };

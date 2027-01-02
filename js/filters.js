@@ -3,14 +3,12 @@
 function filterTransactions(category = "all", type = "all") {
     let transactions = window.transactionManager.getTransactions();
 
-    // Filtrer par catégorie
     if (category !== "all") {
         transactions = transactions.filter(
             transaction => transaction.category.toLowerCase() === category.toLowerCase()
         );
     }
 
-    // Filtrer par type
     if (type !== "all") {
         transactions = transactions.filter(
             transaction => transaction.type === type
@@ -35,7 +33,8 @@ function displayTransactions(category = "all", type = "all") {
         item.className = "tx-item";
 
         const description = document.createElement("span");
-        description.textContent = transaction.category;
+        description.textContent =
+            transaction.title + " — " + transaction.category;
 
         const amount = document.createElement("span");
         amount.textContent =

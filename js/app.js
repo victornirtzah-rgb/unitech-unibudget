@@ -8,6 +8,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
         const transaction = {
             type: document.getElementById("tx-type").value,
+            title: document.getElementById("tx-title").value,
             category: document.getElementById("tx-category").value,
             amount: document.getElementById("tx-amount").value,
             date: document.getElementById("tx-date").value
